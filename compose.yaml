@@ -1,0 +1,6 @@
+services:
+  game:
+    build:
+      context: .
+    ports:
+      - "${GAME_PORT:-8080}:80"
