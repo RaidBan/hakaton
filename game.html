@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Эхо предков — Игра</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game">
+    <header id="worldHeader">
+      <div class="world-brand">
+        <span>Эхо предков</span>
+        <span id="status">ДК «Электрон»</span>
+      </div>
+      <button class="loc-btn menu-trigger" id="openWorldMenu" type="button" aria-haspopup="dialog">
+        <span class="menu-icon" aria-hidden="true"></span> Меню
+      </button>
+    </header>
+    <div id="mapViewport">
+      <div id="world">
+        <div id="bg"></div>
+        <div id="zonesLayer"></div>
+        <div id="transitionsLayer"></div>
+        <div id="stopsLayer"></div>
+        <div id="npcsLayer"></div>
+        <div id="houseLayer"></div>
+        <div id="questLayer"></div>
+        <div id="elik" role="img" aria-label="Элик" hidden></div>
+        <div id="hero"></div>
+      </div>
+    </div>
+
+    <aside id="worldGuide" aria-label="Помощник Элик">
+      <img width="44" height="44" alt="" src="pers/elik/support.png">
+      <p role="status" aria-live="polite"></p>
+      <button class="loc-btn" type="button" aria-label="Повторить подсказку Элика">Подсказка</button>
+    </aside>
+
+    <section id="sceneLoading" aria-label="Загрузка мира">
+      <div class="loading-card">
+        <img src="pers/elik/greeting.png" width="72" height="72" alt="Элик">
+        <h1>Эхо предков</h1>
+        <p id="loadingMessage" role="status">Элик: готовимся к путешествию.</p>
+        <progress id="loadingProgress" aria-label="Загрузка ресурсов"></progress>
+        <output id="loadingPercent"></output>
+        <button id="retryScene" type="button" class="loc-btn" hidden>Повторить загрузку</button>
+      </div>
+    </section>
+
+    <div id="questPanel" role="dialog" aria-modal="true" aria-label="Мини-игра" hidden></div>
+    <button id="houseHint" type="button" hidden>Подсказка Элика</button>
+    <div id="debugHint">Отладочный режим: зоны видны</div>
+    <div id="playerInfo">Путник</div>
+
+    <div id="controls">
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> — идти ·
+      <kbd>E</kbd> — взаимодействовать ·
+      <kbd>G</kbd> — показать зоны
+    </div>
+
+    <div id="touchControls">
+      <div id="touchDpad" hidden role="group" aria-label="Движение">
+        <button type="button" data-direction="up" aria-label="Вверх">↑</button>
+        <button type="button" data-direction="left" aria-label="Влево">←</button>
+        <button type="button" data-direction="down" aria-label="Вниз">↓</button>
+        <button type="button" data-direction="right" aria-label="Вправо">→</button>
+      </div>
+      <button type="button" id="touchInteract" hidden>Действие</button>
+    </div>
+
+    <div id="floatingJoystick" aria-hidden="true" hidden>
+      <div id="joystickKnob"></div>
+    </div>
+
+    <dialog id="worldMenu" aria-labelledby="worldMenuTitle">
+      <header class="menu-heading">
+        <h1 id="worldMenuTitle">Эхо предков</h1>
+        <form method="dialog">
+          <button class="loc-btn menu-close" type="submit" aria-label="Закрыть меню" autofocus>×</button>
+        </form>
+      </header>
+      <div class="menu-body">
+        <nav id="worldNav" aria-label="Разделы платформы">
+          <a class="loc-btn" href="index.html">Главная</a>
+          <a class="loc-btn" href="legends/legends.html">Атлас культур</a>
+          <a class="loc-btn" href="study.html?view=practice">Самопроверка</a>
+          <a class="loc-btn" href="study.html?view=progress">Мой прогресс</a>
+          <a class="loc-btn" href="study.html?view=center">ДК «Электрон»</a>
+        </nav>
+
+        <section id="routeGuide" aria-labelledby="routeTitle" hidden>
+          <h2 id="routeTitle">Куда ведут дороги</h2>
+          <p id="routeInstructions"></p>
+          <ul id="routeList"></ul>
+          <button id="forestShortcut" type="button" class="loc-btn" hidden>По тропе в лес</button>
+        </section>
+
+        <fieldset id="controlsSettings">
+          <legend>Сенсорное управление</legend>
+          <label><input type="radio" name="touchMode" value="joystick" checked> Джойстик</label>
+          <label><input type="radio" name="touchMode" value="buttons"> Экранные кнопки</label>
+        </fieldset>
+      </div>
+    </dialog>
+
+    <!-- ДИАЛОГ ОСТАНОВКИ -->
+    <div id="stopDialog" role="dialog" aria-modal="true" aria-labelledby="stopQuestion">
+      <div class="stop-card">
+        <div class="stop-icon"><img id="stopDialogIcon" alt=""></div>
+        <div class="stop-title" id="stopTitle">Остановка</div>
+        <div class="stop-question" id="stopQuestion">Отправиться?</div>
+        <div class="stop-buttons">
+          <button class="btn-confirm" id="btnStopConfirm">Отправиться</button>
+          <button class="btn-cancel" id="btnStopCancel">Отмена</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ДИАЛОГ С NPC -->
+    <div id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+      <div class="dialog-layer">
+        <div class="dialog-hero">
+          <img id="dlgHeroImg" alt="">
+        </div>
+        <div class="dialog-content">
+          <div class="dialog-panel" id="dialogPanel">
+            <div class="dialog-text-block">
+              <div class="dialog-title" id="dlgTitle"></div>
+              <div class="dialog-subtitle" id="dlgSubtitle"></div>
+              <div class="dialog-text" id="dlgText" tabindex="0"></div>
+              <div class="dialog-actions">
+                <div id="questMaterials"></div>
+                <span class="dialog-counter" id="dlgCounter"></span>
+                <span class="dialog-page" id="dlgPage"></span>
+                <div class="dialog-controls">
+                  <a class="loc-btn" id="itemAtlas" hidden>В атласе</a>
+                  <button class="btn-quest" id="btnQuest">Задание</button>
+                  <button class="btn-close" id="btnClose">Закрыть</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/content.js"></script>
+  <script src="quest-puzzles.js"></script>
+  <script src="js/elik.js"></script>
+  <script src="js/core/assets.js"></script>
+  <script src="js/core/camera.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

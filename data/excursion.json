@@ -1,0 +1,52 @@
+{
+  "organization": "МБУК «ДК «Электрон» — Центр возрождения и развития национальных культур»",
+  "theme": "Дом и предметы быта",
+  "introduction": "Что помогало готовить еду, хранить вещи и делить пространство дома? Сравни предметы из материалов экскурсии с тем, чем люди пользуются дома сегодня.",
+  "materials": ["udmurt_pechka", "udmurt_pryalka", "tatar_charshau", "tatar_chest"],
+  "entries": [
+    {
+      "id": "tatar_charshau",
+      "culture": "tatar",
+      "category": "household",
+      "title": "Чаршау — штора",
+      "description": "В материалах экскурсии чаршау — штора, которой разделяли жилое пространство татарского дома на две части.",
+      "location": "sviyagsk",
+      "related": ["tatar_chest", "udmurt_shtory"],
+      "sourceTitle": "Материалы экскурсии «Быт и культура татарского народа», раздел 1 «Традиционное жилище»",
+      "questions": [
+        {
+          "id": "excursion_charshau",
+          "materialId": "tatar_charshau",
+          "question": "Для чего использовали чаршау в описании татарского дома?",
+          "options": [
+            {"text":"Чтобы разделить жилое пространство", "correct":true},
+            {"text":"Чтобы хранить одежду", "correct":false},
+            {"text":"Чтобы готовить еду", "correct":false}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tatar_chest",
+      "culture": "tatar",
+      "category": "household",
+      "title": "Сундук в татарском доме",
+      "description": "Согласно материалам экскурсии, в сундуках хранили приданое невесты. Сундук, накрытый покрывалом, мог служить спальным местом.",
+      "location": "sviyagsk",
+      "related": ["tatar_charshau", "udmurt_sunduk"],
+      "sourceTitle": "Материалы экскурсии «Быт и культура татарского народа», раздел 1 «Традиционное жилище»",
+      "questions": [
+        {
+          "id": "excursion_tatar_chest",
+          "materialId": "tatar_chest",
+          "question": "Что хранили в сундуке в описании татарского дома?",
+          "options": [
+            {"text":"Приданое невесты", "correct":true},
+            {"text":"Дрова для печи", "correct":false},
+            {"text":"Воду для хозяйства", "correct":false}
+          ]
+        }
+      ]
+    }
+  ]
+}

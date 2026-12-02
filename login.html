@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Эхо предков — Вход</title>
+  <link rel="stylesheet" href="css/platform.css">
+  <style>
+    .login-wrap {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px))
+        calc(12px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+      display: grid;
+      place-items: center;
+      background: linear-gradient(#142919ad, #142919e8), url('img/forest-cover.webp') center / cover;
+    }
+    .login-card {
+      display: grid;
+      gap: 8px;
+      width: min(100%, 390px);
+      text-align: center;
+    }
+    .login-card h1 { color: var(--green-dark); font-size: clamp(1.5rem, 6vw, 2rem); margin: 0; }
+    .login-card p { color: var(--muted); margin: 0 0 4px; }
+    .login-card input {
+      min-width: 0;
+      min-height: 44px;
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--light);
+      color: var(--ink);
+      font: inherit;
+    }
+    .login-card .text-link { justify-self: center; }
+  </style>
+</head>
+<body>
+  <div class="login-wrap">
+    <form class="login-card card" id="loginForm">
+      <h1>Как тебя звать, путник?</h1>
+      <p>Имя сохранится в твоём путешествии</p>
+      <input type="text" id="playerNameInput" placeholder="Введи имя..." maxlength="20" enterkeyhint="go" autocomplete="nickname" aria-label="Имя путника" required>
+      <button class="button" type="submit">Начать путешествие</button>
+      <a href="index.html" class="text-link">← Вернуться в меню</a>
+    </form>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script>
+    const input = document.getElementById('playerNameInput');
+    const form = document.getElementById('loginForm');
+
+    const saved = EchoStorage.get('playerName');
+    if (saved) input.value = saved;
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = input.value.trim();
+      if (!name) { input.focus(); input.style.borderColor = '#f87171'; return; }
+      EchoStorage.set('playerName', name);
+      EchoStorage.set('sessionStart', Date.now());
+      window.location.href = 'game.html' + window.location.search;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "cultures": {
+    "udmurt": "Удмуртская культура",
+    "tatar": "Татарская культура",
+    "regional": "История и наследие региона"
+  },
+  "categories": {
+    "mythology": "Мифология и легенды",
+    "characters": "Культурные персонажи",
+    "household": "Предметы быта",
+    "traditions": "Традиции",
+    "history": "Исторические личности"
+  },
+  "locations": {
+    "electron": "data/electron.json",
+    "forest": "data/forest.json",
+    "udmurt_house": "data/udmurt_house.json",
+    "sviyagsk": "data/sviyagsk.json",
+    "votkinsk": "data/votkinsk.json",
+    "izhevsk": "data/izhevsk.json",
+    "kazan": "data/kazan.json"
+  },
+  "characters": [
+    {"id":"italmas","npc":"italmas","culture":"udmurt","category":"mythology","location":"forest"},
+    {"id":"korkamurt","npc":"domov","culture":"udmurt","category":"mythology","location":"udmurt_house"},
+    {"id":"shurale","npc":"shurale","culture":"tatar","category":"mythology","location":"sviyagsk","round":3},
+    {"id":"plotnik","npc":"plotnik","culture":"regional","category":"characters","location":"kazan"},
+    {"id":"chaikovski","npc":"chaikovski","culture":"regional","category":"history","location":"votkinsk"},
+    {"id":"kalashnikov","npc":"kalashnikov","culture":"regional","category":"history","location":"izhevsk"}
+  ],
+  "household": {"location":"udmurt_house","culture":"udmurt","character":"korkamurt"},
+  "traditions": {"location":"sviyagsk","culture":"tatar","character":"shurale","rounds":[1,2]},
+  "regionGuides": {
+    "electron": "Ты в ДК «Электрон». Подойди к экспонатам, чтобы осмотреть их. Центральная дверь наверху ведёт в Воткинск.",
+    "votkinsk": "Добро пожаловать в Воткинск! Послушай историю Чайковского и помоги настроить рояль. Остановка в Ижевск на западе.",
+    "izhevsk": "Мы в Ижевске! Познакомься с музейными медалями и историей Калашникова. Дорога в лес на севере, остановка в Казань на западе.",
+    "kazan": "Это Казань! Поговори с плотником и попробуй собрать башню. На западе есть остановка в Свияжск.",
+    "sviyagsk": "Мы в Свияжске. Изучи в атласе Сабантуй, кухню, одежду и легенду о Шурале. Потом попробуй ответить на его загадки. Западный причал ведёт в Удмуртию.",
+    "udmurt": "Мы в Удмуртии. На севере есть дом, где можно узнать, для чего нужны печь, сундук и прялка.",
+    "udmurt_house": "Рассмотри предметы удмуртского дома. Когда изучишь все четыре, поговори с домовым.",
+    "forest": "На лесной тропе тебя ждёт Италмас. Послушай удмуртскую легенду и помоги собрать цветы."
+  },
+  "routes": [
+    {"id":"house","title":"Удмуртский дом","culture":"udmurt"},
+    {"id":"quest_italmas","title":"Поляна Италмас","culture":"udmurt"},
+    {"id":"quest_signs","title":"Испытания Шурале","culture":"tatar"},
+    {"id":"quest_piano","title":"Настройка рояля","culture":"regional"},
+    {"id":"quest_medals","title":"Музейные медали","culture":"regional"},
+    {"id":"quest_tower","title":"Башня плотника","culture":"regional"}
+  ]
+}

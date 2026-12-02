@@ -1,0 +1,18 @@
+:root {
+  --ink: #322619;
+  --muted: #60523e;
+  --paper: #fff4dc;
+  --light: #fffaf0;
+  --line: #cdbb92;
+  --green: #2a503a;
+  --green-dark: #193928;
+  --gold: #efc87d;
+
+  --popup-scrim: rgba(20, 12, 6, 0.7);
+  --popup-panel: var(--light);
+  --popup-border: var(--line);
+  --popup-title: var(--green-dark);
+  --popup-muted: var(--muted);
+  --popup-text: var(--ink);
+  --popup-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
